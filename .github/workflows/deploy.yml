@@ -73,7 +73,7 @@ jobs:
       # Las webs de otros repos en el mismo dominio deben seguir respondiendo (CA4)
       - name: Comprobar el sitio publicado
         run: |
-          for ruta in / /en/ /proyectos/ /en/projects/ /meta-harness/ /bartop-arcade/; do
+          for ruta in / /en/ /proyectos/ /en/projects/ /bartop-arcade/; do
             curl -fsS --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null "https://vicente-priego-aviles.github.io$ruta"
             echo "✔ $ruta"
           done
