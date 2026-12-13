@@ -22,7 +22,7 @@ npm run build
 node scripts/comprobar-dist.mjs dist   # pares es/en, enlaces, rutas reservadas, sin recursos de terceros
 ```
 
-Las rutas `/meta-harness/` y `/bartop-arcade/` pertenecen a las webs de esos repositorios: esta web no debe crearlas.
+La ruta `/bartop-arcade/` pertenece a la web de ese repositorio: esta web no debe crearla.
 
 ## Licencia
 El código está bajo licencia MIT (ver `LICENSE`). Los textos, el CV y los diagramas son © Vicente Priego Avilés, todos los derechos reservados. Tipografías IBM Plex y Excalifont bajo SIL OFL 1.1 (ver `public/licencias/`).

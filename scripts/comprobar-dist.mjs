@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Comprueba la web generada en dist/ antes de publicarla:
-//  - rutas reservadas para otras webs del dominio (/meta-harness/, /bartop-arcade/) ausentes;
+//  - rutas reservadas para otras webs del dominio (/bartop-arcade/) ausentes;
 //  - cada página tiene su par en el otro idioma y el selector de idioma (y hreflang) lleva a ese par;
 //  - están todas las páginas esperadas (una ficha por archivo de src/content/proyectos/<idioma>/);
 //  - el tema claro/oscuro: script en línea en <head> y CSS con prefers-color-scheme;
@@ -13,7 +13,7 @@ import { join, relative, sep } from "node:path";
 
 const DIST = process.argv[2] ?? "dist";
 const SITIO = "https://vicente-priego-aviles.github.io";
-const RESERVADAS = ["meta-harness", "bartop-arcade"];
+const RESERVADAS = ["bartop-arcade"];
 // Pares de rutas es ↔ en (prefijos traducidos)
 const PARES = [
   ["/proyectos/", "/en/projects/"],
