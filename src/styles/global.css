@@ -9,6 +9,7 @@
   --acento: #0f766e;
   --acento-fuerte: #115e59;
   --acento-suave: #ccfbf1;
+  --conejo: #431c5d;
   --sombra: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
   --radio: 10px;
   --ancho: 68rem;
@@ -26,6 +27,7 @@
     --acento: #2dd4bf;
     --acento-fuerte: #5eead4;
     --acento-suave: #134e4a;
+    --conejo: #7a45a0;
     --sombra: none;
   }
 }
@@ -40,6 +42,7 @@
   --acento: #2dd4bf;
   --acento-fuerte: #5eead4;
   --acento-suave: #134e4a;
+  --conejo: #7a45a0;
   --sombra: none;
 }
 

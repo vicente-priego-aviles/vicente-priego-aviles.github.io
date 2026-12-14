@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Conejo from "../components/Conejo.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import { ruta, sitio, textos, type Idioma } from "../i18n/textos";
 import { destacados } from "../lib/proyectos";
@@ -24,7 +25,7 @@ const lista = await destacados(idioma);
       <a class="boton boton-principal" href={ruta(idioma, "proyectos")}>{t.nav.proyectos}</a>
       <a class="boton" href={ruta(idioma, "cv")}>{t.nav.cv}</a>
       <a class="boton" href={sitio.github}>GitHub</a>
-      <a class="boton" href={sitio.javacadabra}>Javacadabra</a>
+      <a class="boton" href={sitio.javacadabra[idioma]}><Conejo />JavaCadabra</a>
     </div>
   </section>
 
@@ -38,9 +39,17 @@ const lista = await destacados(idioma);
 
   <section class="contenedor" aria-labelledby="javacadabra">
     <div class="aviso">
-      <h2 id="javacadabra">{t.javacadabra.titulo}</h2>
+      <h2 id="javacadabra"><Conejo lado={56} />JavaCadabra</h2>
       <p>{t.javacadabra.texto}</p>
-      <a href={sitio.javacadabra}>{t.javacadabra.enlace} →</a>
+      <ul class="secciones">
+        {t.javacadabra.secciones.map((s) => (
+          <li>
+            <a href={s.href}>{s.titulo}</a>
+            <span class="suave">{s.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <a href={sitio.javacadabra[idioma]}>{t.javacadabra.enlace} →</a>
     </div>
   </section>
 </Base>
@@ -64,7 +73,24 @@ const lista = await destacados(idioma);
     border-radius: 0 var(--radio) var(--radio) 0;
   }
   .aviso h2 {
-    margin-top: 0;
-    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+  }
+  .secciones {
+    display: grid;
+    gap: 1rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+  .secciones a {
+    display: block;
+    font-weight: 600;
+  }
+  .secciones span {
+    font-size: 0.95rem;
   }
 </style>

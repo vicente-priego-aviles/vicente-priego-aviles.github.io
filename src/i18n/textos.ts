@@ -18,7 +18,7 @@ export function ruta(idioma: Idioma, clave: ClaveRuta, slug?: string): string {
 export const sitio = {
   nombre: "Vicente Priego Avilés",
   github: "https://github.com/vicente-priego-aviles",
-  javacadabra: "https://javacadabra.vercel.app/",
+  javacadabra: { es: "https://java-cadabra.github.io/", en: "https://java-cadabra.github.io/en/" },
   // Huecos preparados: se muestran solo cuando tengan valor.
   correo: null as string | null,
   linkedin: null as string | null,
@@ -37,7 +37,7 @@ export const textos = {
     hola: "Hola, soy Vicente",
     presentacion: [
       "Soy analista programador y arquitecto de software en Mercedes-Benz, en Madrid. Llevo desde 2014 desarrollando en Java: microservicios con Spring Boot, DDD y arquitectura hexagonal.",
-      "Me interesan especialmente la orquestación de procesos con Camunda 8 y BPMN, las aplicaciones con Vaadin y el desarrollo asistido por IA. Lo que voy aprendiendo lo cuento en Javacadabra.",
+      "Me interesan especialmente la orquestación de procesos con Camunda 8 y BPMN, las aplicaciones con Vaadin y el desarrollo asistido por IA. Lo que voy aprendiendo lo cuento en JavaCadabra.",
     ],
     destacados: "Proyectos destacados",
     todos: "Ver todos los proyectos",
@@ -53,9 +53,13 @@ export const textos = {
     verRepo: "Código en GitHub",
     volver: "Volver a proyectos",
     javacadabra: {
-      titulo: "Javacadabra",
-      texto: "Mi blog y cursos sobre Java, Spring Boot, Camunda y BPMN.",
-      enlace: "Ir a Javacadabra",
+      texto: "Cursos prácticos, artículos y herramientas abiertas para desarrollar en Java.",
+      enlace: "Ir a JavaCadabra",
+      secciones: [
+        { titulo: "Cursos", texto: "El primero: arquitectura como código con LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
+        { titulo: "Blog", texto: "Artículos sobre arquitectura, Java y sus herramientas.", href: "https://java-cadabra.github.io/blog/" },
+        { titulo: "forja", texto: "Skills para agentes de IA, medidas con evaluaciones a ciegas.", href: "https://github.com/java-cadabra/forja" },
+      ],
     },
     cvTitulo: "Currículum",
     cvPreparacion: "Estoy preparando la versión web y el PDF de mi CV. Muy pronto estará aquí.",
@@ -83,7 +87,7 @@ export const textos = {
     hola: "Hi, I'm Vicente",
     presentacion: [
       "I'm an analyst developer and software architect at Mercedes-Benz, in Madrid. I've been building with Java since 2014: microservices with Spring Boot, DDD and hexagonal architecture.",
-      "I'm especially into process orchestration with Camunda 8 and BPMN, Vaadin applications and AI-assisted development. I write about what I learn on Javacadabra (in Spanish).",
+      "I'm especially into process orchestration with Camunda 8 and BPMN, Vaadin applications and AI-assisted development. I write about what I learn on JavaCadabra (in Spanish).",
     ],
     destacados: "Featured projects",
     todos: "See all projects",
@@ -99,9 +103,13 @@ export const textos = {
     verRepo: "Code on GitHub",
     volver: "Back to projects",
     javacadabra: {
-      titulo: "Javacadabra",
-      texto: "My blog and courses on Java, Spring Boot, Camunda and BPMN (in Spanish).",
-      enlace: "Go to Javacadabra",
+      texto: "Hands-on courses, articles and open tools for Java developers.",
+      enlace: "Go to JavaCadabra",
+      secciones: [
+        { titulo: "Courses (in Spanish)", texto: "The first one: architecture as code with LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
+        { titulo: "Blog (in Spanish)", texto: "Articles about architecture, Java and the tools around it.", href: "https://java-cadabra.github.io/blog/" },
+        { titulo: "forja", texto: "Skills for AI coding agents, measured with blind evals.", href: "https://github.com/java-cadabra/forja" },
+      ],
     },
     cvTitulo: "Résumé",
     cvPreparacion: "I'm preparing the web and PDF versions of my CV. It will be here very soon.",

@@ -1,0 +1,16 @@
+---
+// El conejo de JavaCadabra. Decorativo: el nombre siempre va escrito al lado.
+interface Props {
+  lado?: number;
+}
+
+const { lado = 20 } = Astro.props;
+---
+
+<svg class="conejo" width={lado} height={lado} aria-hidden="true"><use href="/javacadabra.svg#conejo"></use></svg>
+
+<style>
+  .conejo {
+    flex: none;
+  }
+</style>

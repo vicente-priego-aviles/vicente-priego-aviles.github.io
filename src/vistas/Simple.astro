@@ -1,6 +1,7 @@
 ---
 // Páginas de una sola sección: CV provisional y contacto.
 import Base from "../layouts/Base.astro";
+import Conejo from "../components/Conejo.astro";
 import { ruta, sitio, textos, type Idioma } from "../i18n/textos";
 
 interface Props {
@@ -36,7 +37,7 @@ const titulo = pagina === "cv" ? t.cvTitulo : t.contactoTitulo;
     <div class="acciones">
       <a class="boton" href={sitio.github}>GitHub</a>
       {sitio.linkedin && <a class="boton" href={sitio.linkedin}>LinkedIn</a>}
-      <a class="boton" href={sitio.javacadabra}>Javacadabra</a>
+      <a class="boton" href={sitio.javacadabra[idioma]}><Conejo />JavaCadabra</a>
     </div>
   </div>
 </Base>

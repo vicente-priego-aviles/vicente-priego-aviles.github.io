@@ -1,11 +1,11 @@
 ---
 titulo: procesar-pagos
-resumen: First steps with Camunda 8 and Spring Boot. Deploys a process model, starts an instance and handles a service task, with its guide on Javacadabra (in Spanish).
+resumen: First steps with Camunda 8 and Spring Boot. Deploys a process model, starts an instance and handles a service task, with its guide on JavaCadabra (in Spanish).
 area: camunda
 tecnologias: [Java 21, Spring Boot 3.4, Camunda 8.7, BPMN]
 repo: https://github.com/vicente-priego-aviles/procesar-pagos
 web: https://javacadabra.vercel.app/bpmn/camunda/introduccion-a-camunda-8/2-comenzando-como-desarrollador-de-java-usando-spring/
-webTexto: Guide on Javacadabra (Spanish)
+webTexto: Guide on JavaCadabra (Spanish)
 orden: 22
 ---
 
