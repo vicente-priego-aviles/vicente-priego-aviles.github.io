@@ -1,7 +1,7 @@
 ---
 // Iconos de los botones: Lucide (ISC) y, para GitHub, Simple Icons (CC0). Decorativos: el texto va al lado.
 interface Props {
-  nombre: "proyectos" | "cv" | "github";
+  nombre: "proyectos" | "cv" | "github" | "web" | "resultados";
 }
 
 const { nombre } = Astro.props;
@@ -16,6 +16,13 @@ const { nombre } = Astro.props;
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       {nombre === "proyectos" ? (
         <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      ) : nombre === "resultados" ? (
+        <path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" />
+      ) : nombre === "web" ? (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+        </>
       ) : (
         <>
           <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />

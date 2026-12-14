@@ -1,6 +1,8 @@
 ---
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import Conejo from "../components/Conejo.astro";
+import Icono from "../components/Icono.astro";
 import { ruta, textos, type Idioma } from "../i18n/textos";
 import { slugDe, type Proyecto } from "../lib/proyectos";
 
@@ -13,6 +15,8 @@ const { idioma, proyecto } = Astro.props;
 const t = textos[idioma];
 const { titulo, resumen, tecnologias, repo, web, webTexto, area, diagrama } = proyecto.data;
 const { Content } = await render(proyecto);
+// El segundo botón: el conejo si va a JavaCadabra, el gráfico si va a los resultados de un repo y el globo en los demás
+const destino = web && (/javacadabra/i.test(web) ? "javacadabra" : web.startsWith("https://github.com/") ? "resultados" : "web");
 const otro: Idioma = idioma === "es" ? "en" : "es";
 ---
 
@@ -33,8 +37,15 @@ const otro: Idioma = idioma === "es" ? "en" : "es";
       {tecnologias.map((x) => <li>{x}</li>)}
     </ul>
     <div class="acciones">
-      <a class="boton boton-principal" href={repo}>{t.verRepo}</a>
-      {web && <a class="boton" href={web}>{webTexto ?? web}</a>}
+      <a class="boton boton-principal" href={repo}><Icono nombre="github" />{t.verRepo}</a>
+      {
+        web && (
+          <a class="boton" href={web}>
+            {destino === "javacadabra" ? <Conejo /> : <Icono nombre={destino === "resultados" ? "resultados" : "web"} />}
+            {webTexto ?? web}
+          </a>
+        )
+      }
     </div>
     {
       diagrama && (

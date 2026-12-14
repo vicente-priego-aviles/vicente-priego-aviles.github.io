@@ -4,7 +4,6 @@ resumen: Spring PetClinic en Vaadin Flow ampliada con historiales médicos y cit
 area: spring
 tecnologias: [Java 21, Spring Boot 3.4, Vaadin 24.7, Devin]
 repo: https://github.com/vicente-priego-aviles/spring-petclinic-vaadin-flow-vitaminized
-destacado: 6
 orden: 31
 ---
 

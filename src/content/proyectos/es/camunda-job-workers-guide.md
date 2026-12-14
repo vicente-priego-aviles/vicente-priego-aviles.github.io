@@ -4,7 +4,7 @@ resumen: Guía paso a paso de job workers en Camunda 8 Self-Managed con Spring B
 area: camunda
 tecnologias: [Java 25, Spring Boot 3.5, Camunda 8.8, BPMN, Docker Compose]
 repo: https://github.com/vicente-priego-aviles/camunda-job-workers-guide
-destacado: 4
+destacado: 5
 orden: 21
 ---
 

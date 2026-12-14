@@ -4,7 +4,7 @@ resumen: Flight, hotel and car bookings orchestrated with Camunda 8. Six microse
 area: camunda
 tecnologias: [Java 25, Spring Boot 4.1, Camunda 8.9, BPMN, jMolecules, Docker]
 repo: https://github.com/java-cadabra/sistema-reservas-viaje
-destacado: 3
+destacado: 4
 orden: 20
 diagrama:
   src: /diagramas/sistema-reservas-viaje.en.svg

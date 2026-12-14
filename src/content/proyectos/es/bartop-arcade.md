@@ -6,7 +6,7 @@ tecnologias: [Python, HTML, Obsidian, Raspberry Pi, RetroPie]
 repo: https://github.com/vicente-priego-aviles/bartop-arcade
 web: https://vicente-priego-aviles.github.io/bartop-arcade/
 webTexto: Ver el catálogo
-destacado: 5
+destacado: 6
 orden: 40
 ---
 

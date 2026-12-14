@@ -4,7 +4,7 @@ resumen: Microservices with Spring Boot from zero to pro. An online shop built c
 area: spring
 tecnologias: [Java 25, Spring Boot 4.1, Spring Cloud, Neo4j, PostgreSQL, RabbitMQ, Kafka]
 repo: https://github.com/java-cadabra/arquitectura-microservicios
-destacado: 2
+destacado: 3
 orden: 30
 diagrama:
   src: /diagramas/arquitectura-microservicios.en.svg
