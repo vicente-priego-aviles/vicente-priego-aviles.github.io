@@ -13,7 +13,7 @@ interface Props {
 
 const { idioma, proyecto } = Astro.props;
 const t = textos[idioma];
-const { titulo, resumen, tecnologias, repo, web, webTexto, area, diagrama } = proyecto.data;
+const { titulo, resumen, tecnologias, repo, web, webTexto, area, diagrama, imagen } = proyecto.data;
 const { Content } = await render(proyecto);
 // El segundo botón: el conejo si va a JavaCadabra, el gráfico si va a los resultados de un repo y el globo en los demás
 const destino = web && (/javacadabra/i.test(web) ? "javacadabra" : web.startsWith("https://github.com/") ? "resultados" : "web");
@@ -47,6 +47,13 @@ const otro: Idioma = idioma === "es" ? "en" : "es";
         )
       }
     </div>
+    {
+      imagen && (
+        <figure class="figura">
+          <img src={imagen.src} alt={imagen.alt} width={imagen.ancho} height={imagen.alto} />
+        </figure>
+      )
+    }
     {
       diagrama && (
         <figure class="figura">

@@ -16,6 +16,10 @@ const proyectos = defineCollection({
     // Posición en la portada (los fijados del perfil); sin valor, solo en /proyectos/
     destacado: z.number().int().positive().optional(),
     orden: z.number().int(),
+    // Foto o captura del proyecto
+    imagen: z
+      .object({ src: z.string(), alt: z.string(), ancho: z.number().int(), alto: z.number().int() })
+      .optional(),
     diagrama: z
       .object({ src: z.string(), alt: z.string() })
       .optional(),
