@@ -3,7 +3,7 @@ titulo: arquitectura-microservicios
 resumen: De cero a pro en microservicios con Spring Boot. Una tienda online construida capítulo a capítulo, una rama de Git por capítulo, con DDD hexagonal, Neo4j y PostgreSQL, RabbitMQ y Kafka, outbox transaccional y sagas.
 area: spring
 tecnologias: [Java 25, Spring Boot 4.1, Spring Cloud, Neo4j, PostgreSQL, RabbitMQ, Kafka]
-repo: https://github.com/vicente-priego-aviles/arquitectura-microservicios
+repo: https://github.com/java-cadabra/arquitectura-microservicios
 destacado: 2
 orden: 30
 diagrama:
