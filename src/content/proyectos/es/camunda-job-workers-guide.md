@@ -6,6 +6,11 @@ tecnologias: [Java 25, Spring Boot 3.5, Camunda 8.8, BPMN, Docker Compose]
 repo: https://github.com/vicente-priego-aviles/camunda-job-workers-guide
 destacado: 5
 orden: 21
+imagen:
+  src: /imagenes/camunda-job-workers-guide.webp
+  alt: "Operate, la interfaz de Camunda 8, con una instancia completada del proceso de saludo de la guía: inicio, tarea «Saludar» y fin. Entre las variables, el mensaje que generó el worker."
+  ancho: 1280
+  alto: 800
 ---
 
 Una guía en capítulos, escrita en Markdown dentro del propio repositorio junto al proyecto de ejemplo.
