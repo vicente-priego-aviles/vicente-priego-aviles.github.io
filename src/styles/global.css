@@ -10,6 +10,8 @@
   --acento-fuerte: #115e59;
   --acento-suave: #ccfbf1;
   --conejo: #431c5d;
+  --java: #431c5d;
+  --cadabra: #d4500f;
   --sombra: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
   --radio: 10px;
   --ancho: 68rem;
@@ -28,6 +30,8 @@
     --acento-fuerte: #5eead4;
     --acento-suave: #134e4a;
     --conejo: #7a45a0;
+    --java: #cfa8ea;
+    --cadabra: #f5843f;
     --sombra: none;
   }
 }
@@ -43,6 +47,8 @@
   --acento-fuerte: #5eead4;
   --acento-suave: #134e4a;
   --conejo: #7a45a0;
+  --java: #cfa8ea;
+  --cadabra: #f5843f;
   --sombra: none;
 }
 

@@ -54,12 +54,13 @@ export const textos = {
     verRepo: "Código en GitHub",
     volver: "Volver a proyectos",
     javacadabra: {
+      lema: "Un poco de magia para Java, sin trucos.",
       texto: "Cursos prácticos, artículos y herramientas abiertas para desarrollar en Java.",
       enlace: "Ir a JavaCadabra",
       secciones: [
-        { titulo: "Cursos", texto: "El primero: arquitectura como código con LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
-        { titulo: "Blog", texto: "Artículos sobre arquitectura, Java y sus herramientas.", href: "https://java-cadabra.github.io/blog/" },
-        { titulo: "forja", texto: "Skills para agentes de IA, medidas con evaluaciones a ciegas.", href: "https://github.com/java-cadabra/forja" },
+        { icono: "cursos", titulo: "Cursos", texto: "El primero: arquitectura como código con LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
+        { icono: "blog", titulo: "Blog", texto: "Artículos sobre arquitectura, Java y sus herramientas.", href: "https://java-cadabra.github.io/blog/" },
+        { icono: "forja", titulo: "forja", texto: "Skills para agentes de IA, medidas con evaluaciones a ciegas.", href: "https://github.com/java-cadabra/forja" },
       ],
     },
     cvTitulo: "Currículum",
@@ -105,12 +106,13 @@ export const textos = {
     verRepo: "Code on GitHub",
     volver: "Back to projects",
     javacadabra: {
+      lema: "A bit of magic for Java, with no tricks.",
       texto: "Hands-on courses, articles and open tools for Java developers.",
       enlace: "Go to JavaCadabra",
       secciones: [
-        { titulo: "Courses (in Spanish)", texto: "The first one: architecture as code with LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
-        { titulo: "Blog (in Spanish)", texto: "Articles about architecture, Java and the tools around it.", href: "https://java-cadabra.github.io/blog/" },
-        { titulo: "forja", texto: "Skills for AI coding agents, measured with blind evals.", href: "https://github.com/java-cadabra/forja" },
+        { icono: "cursos", titulo: "Courses (in Spanish)", texto: "The first one: architecture as code with LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
+        { icono: "blog", titulo: "Blog (in Spanish)", texto: "Articles about architecture, Java and the tools around it.", href: "https://java-cadabra.github.io/blog/" },
+        { icono: "forja", titulo: "forja", texto: "Skills for AI coding agents, measured with blind evals.", href: "https://github.com/java-cadabra/forja" },
       ],
     },
     cvTitulo: "Résumé",

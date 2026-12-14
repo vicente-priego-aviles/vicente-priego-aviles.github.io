@@ -43,17 +43,19 @@ const lista = await destacados(idioma);
 
   <section class="contenedor" aria-labelledby="javacadabra">
     <div class="aviso">
-      <h2 id="javacadabra"><Conejo lado={56} />JavaCadabra</h2>
-      <p>{t.javacadabra.texto}</p>
+      <h2 id="javacadabra"><Conejo lado={56} /><span translate="no"><span class="java">Java</span><span class="cadabra">Cadabra</span></span></h2>
+      <p><strong>{t.javacadabra.lema}</strong> {t.javacadabra.texto}</p>
       <ul class="secciones">
         {t.javacadabra.secciones.map((s) => (
           <li>
-            <a href={s.href}>{s.titulo}</a>
-            <span class="suave">{s.texto}</span>
+            <a href={s.href}>
+              <span class="seccion"><Icono nombre={s.icono} />{s.titulo}</span>
+              <span class="suave">{s.texto}</span>
+            </a>
           </li>
         ))}
       </ul>
-      <a href={sitio.javacadabra[idioma]}>{t.javacadabra.enlace} →</a>
+      <a class="boton" href={sitio.javacadabra[idioma]}>{t.javacadabra.enlace} →</a>
     </div>
   </section>
 </Base>
@@ -94,7 +96,7 @@ const lista = await destacados(idioma);
   .aviso {
     margin-top: 1rem;
     padding: 1.25rem 1.4rem;
-    border-left: 4px solid var(--acento);
+    border-left: 4px solid var(--cadabra);
     background: var(--superficie);
     border-radius: 0 var(--radio) var(--radio) 0;
   }
@@ -104,9 +106,15 @@ const lista = await destacados(idioma);
     gap: 0.75rem;
     margin: 0 0 0.75rem;
   }
+  .java {
+    color: var(--java);
+  }
+  .cadabra {
+    color: var(--cadabra);
+  }
   .secciones {
     display: grid;
-    gap: 1rem 2rem;
+    gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     list-style: none;
     margin: 0 0 1.25rem;
@@ -114,9 +122,27 @@ const lista = await destacados(idioma);
   }
   .secciones a {
     display: block;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .secciones a:hover {
+    border-color: var(--cadabra);
+  }
+  .seccion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
     font-weight: 600;
   }
-  .secciones span {
+  .seccion :global(svg) {
+    color: var(--cadabra);
+  }
+  .secciones .suave {
     font-size: 0.95rem;
   }
 </style>
