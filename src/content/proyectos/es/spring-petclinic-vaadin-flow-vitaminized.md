@@ -5,6 +5,11 @@ area: spring
 tecnologias: [Java 21, Spring Boot 3.4, Vaadin 24.7, Devin]
 repo: https://github.com/vicente-priego-aviles/spring-petclinic-vaadin-flow-vitaminized
 orden: 31
+imagen:
+  src: /imagenes/spring-petclinic-vaadin-flow-vitaminized.webp
+  alt: "Calendario de citas de la clínica en diciembre de 2025, con las citas de cada día en colores según su estado, filtros por veterinario y por estado, y botones para reservar y gestionar citas."
+  ancho: 1280
+  alto: 888
 ---
 
 Parte de la implementación en Vaadin Flow del clásico Spring PetClinic y la amplía. Las funcionalidades nuevas las desarrolló el agente de IA Devin en pull requests que revisé y fusioné.

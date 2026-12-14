@@ -6,6 +6,11 @@ tecnologias: [Java 25, Spring Boot 4.1, Camunda 8.9, BPMN, jMolecules, Docker]
 repo: https://github.com/java-cadabra/sistema-reservas-viaje
 destacado: 4
 orden: 20
+imagen:
+  src: /imagenes/sistema-reservas-viaje.webp
+  alt: "Main BPMN process (labels in Spanish): validate the input data, customer management, review the data, booking process and payment process, each automated step with its own error path; if the booking fails, the customer is notified."
+  ancho: 2000
+  alto: 654
 diagrama:
   src: /diagramas/sistema-reservas-viaje.en.svg
   alt: "servicio-reservas starts the BPMN process in Camunda 8, which splits the work into three subprocesses (customer handling, booking and payment) served by the workers of servicio-clientes, servicio-vuelos, servicio-hoteles, servicio-alquiler-coches and servicio-pagos."
