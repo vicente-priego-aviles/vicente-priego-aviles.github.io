@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Conejo from "../components/Conejo.astro";
+import Icono from "../components/Icono.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import { ruta, sitio, textos, type Idioma } from "../i18n/textos";
 import { destacados } from "../lib/proyectos";
@@ -16,16 +17,19 @@ const lista = await destacados(idioma);
 
 <Base idioma={idioma} alternativa={ruta(idioma === "es" ? "en" : "es", "inicio")} activa="inicio">
   <section class="contenedor presentacion">
-    <p class="suave mono titular">{t.titular}</p>
-    <h1>{t.hola}</h1>
-    <div class="texto">
-      {t.presentacion.map((p) => <p>{p}</p>)}
-    </div>
-    <div class="acciones">
-      <a class="boton boton-principal" href={ruta(idioma, "proyectos")}>{t.nav.proyectos}</a>
-      <a class="boton" href={ruta(idioma, "cv")}>{t.nav.cv}</a>
-      <a class="boton" href={sitio.github}>GitHub</a>
-      <a class="boton" href={sitio.javacadabra[idioma]}><Conejo />JavaCadabra</a>
+    <img class="retrato" src="/vicente.webp" alt={t.retrato} width="440" height="440" />
+    <div>
+      <p class="suave mono titular">{t.titular}</p>
+      <h1>{t.hola}</h1>
+      <div class="texto">
+        {t.presentacion.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="acciones">
+        <a class="boton boton-principal" href={ruta(idioma, "proyectos")}><Icono nombre="proyectos" />{t.nav.proyectos}</a>
+        <a class="boton" href={ruta(idioma, "cv")}><Icono nombre="cv" />{t.nav.cv}</a>
+        <a class="boton" href={sitio.github}><Icono nombre="github" />GitHub</a>
+        <a class="boton" href={sitio.javacadabra[idioma]}><Conejo />JavaCadabra</a>
+      </div>
     </div>
   </section>
 
@@ -56,7 +60,29 @@ const lista = await destacados(idioma);
 
 <style>
   .presentacion {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
     padding-top: 3.5rem;
+  }
+  .retrato {
+    flex: none;
+    width: 13.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    background: #ffffff;
+  }
+  @media (max-width: 760px) {
+    .presentacion {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 2rem;
+    }
+    .retrato {
+      width: 7rem;
+    }
   }
   .titular {
     margin-bottom: 0.5rem;
