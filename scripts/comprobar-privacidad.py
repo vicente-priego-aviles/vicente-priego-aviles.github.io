@@ -18,8 +18,10 @@ antes de buscar), por ejemplo el correo de contacto aprobado.
 
 Qué se comprueba (sale con código 1 si hay hallazgos):
 - los textos prohibidos de la lista (si empiezan o acaban en cifra, no cuentan pegados a otras cifras);
-- direcciones de correo que no sean noreply, example o permitidas con «!»;
-- rutas de carpetas personales (/home/<usuario>, /Users/<usuario>, C:\\Users\\<usuario>);
+- direcciones de correo que no sean noreply, example o permitidas con «!» (en public/licencias/ no se
+  miran: los autores firman ahí sus licencias; los textos prohibidos de la lista sí);
+- rutas de carpetas personales (/home/<usuario>, /Users/<usuario>, C:\\Users\\<usuario>), salvo la usuaria de ejemplo
+  de los cursos, «ana»;
 - enlaces simbólicos y archivos de más de 2 MB;
 - el texto de los PDF (con pdftotext; si no está instalado, el PDF cuenta como hallazgo).
 """
@@ -32,12 +34,13 @@ import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 LISTA_POR_DEFECTO = RAIZ / "tools" / "privacidad.lista"
+LICENCIAS = "public/licencias/"
 IGNORAR = {".git", "node_modules", ".astro"}
 CORREO = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]*\w")
 CORREOS_VALIDOS = re.compile(r"^noreply@|@example\.(com|org|net)$|@users\.noreply\.github\.com$")
 # «paquete@1.2.3» no es un correo: versión de npm
 VERSION = re.compile(r"@\d+(\.\d+)*([-+][\w.-]+)?$")
-RUTA_PERSONAL = re.compile(r"/home/(?!<|usuario|runner)\w+|/Users/(?!<|usuario|runner)\w+|C:\\\\?Users\\\\?(?!<|usuario)\w+")
+RUTA_PERSONAL = re.compile(r"/home/(?!<|usuario|runner|ana\b)\w+|/Users/(?!<|usuario|runner|ana\b)\w+|C:\\\\?Users\\\\?(?!<|usuario|ana\b)\w+")
 MAX_BYTES = 2 * 1024 * 1024
 
 
@@ -98,7 +101,8 @@ def texto_de(ruta, hallazgos, rel):
 def comprobar(carpeta, prohibidos, permitidos, versionados):
     hallazgos = []
     for ruta in archivos(carpeta, versionados):
-        rel = f"{carpeta.name}/{ruta.relative_to(carpeta).as_posix()}"
+        interna = ruta.relative_to(carpeta).as_posix()
+        rel = f"{carpeta.name}/{interna}"
         if ruta.is_symlink():
             hallazgos.append(f"{rel}: enlace simbólico")
             continue
@@ -115,7 +119,7 @@ def comprobar(carpeta, prohibidos, permitidos, versionados):
             for p in prohibidos:
                 if p.search(linea):
                     hallazgos.append(f"{rel}:{n}: texto prohibido de la lista")  # no se repite el texto privado
-            for m in CORREO.finditer(linea):
+            for m in () if interna.startswith(LICENCIAS) else CORREO.finditer(linea):
                 if not CORREOS_VALIDOS.search(m.group(0)) and not VERSION.search(m.group(0)):
                     hallazgos.append(f"{rel}:{n}: correo «{m.group(0)}»")
             m = RUTA_PERSONAL.search(linea)
