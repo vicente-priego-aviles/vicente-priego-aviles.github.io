@@ -17,10 +17,14 @@ const lista = await destacados(idioma);
 
 <Base idioma={idioma} alternativa={ruta(idioma === "es" ? "en" : "es", "inicio")} activa="inicio">
   <section class="contenedor presentacion">
-    <img class="retrato" src="/vicente.webp" alt={t.retrato} width="440" height="440" />
-    <div>
-      <p class="suave mono titular">{t.titular}</p>
-      <h1>{t.hola}</h1>
+    <div class="presentacion-texto">
+      <div class="saludo">
+        <img class="retrato" src="/vicente.webp" alt={t.retrato} width="440" height="440" />
+        <div>
+          <h1>{t.hola}</h1>
+          <p class="suave mono titular">{t.titular}</p>
+        </div>
+      </div>
       <div class="texto">
         {t.presentacion.map((p) => <p>{p}</p>)}
       </div>
@@ -31,6 +35,7 @@ const lista = await destacados(idioma);
         <a class="boton" href={sitio.javacadabra[idioma]}><Conejo />JavaCadabra</a>
       </div>
     </div>
+    <img class="ventana" src={`/imagenes/vicente-java.${idioma}.svg`} alt={t.ventana} width="540" height="492" />
   </section>
 
   <section class="contenedor" aria-labelledby="destacados">
@@ -62,32 +67,52 @@ const lista = await destacados(idioma);
 
 <style>
   .presentacion {
-    display: flex;
-    flex-direction: row-reverse;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
+    gap: 2rem 2.5rem;
     padding-top: 3.5rem;
+    padding-bottom: 1rem;
+  }
+  .saludo {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .saludo h1 {
+    margin-bottom: 0.4rem;
+  }
+  .ventana {
+    display: block;
+    width: 100%;
+    max-width: 33.75rem;
+    border-radius: 12px;
+    box-shadow: 0 18px 40px -18px rgb(15 23 42 / 0.45);
   }
   .retrato {
     flex: none;
-    width: 13.75rem;
+    width: 7rem;
     border: 1px solid var(--borde);
     border-radius: 50%;
     background: #ffffff;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
     .presentacion {
-      flex-direction: column;
-      align-items: flex-start;
+      grid-template-columns: minmax(0, 1fr);
       padding-top: 2rem;
     }
+  }
+  @media (max-width: 480px) {
+    .saludo {
+      gap: 1rem;
+    }
     .retrato {
-      width: 7rem;
+      width: 5rem;
     }
   }
   .titular {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0;
     font-size: 0.85rem;
   }
   .mas {

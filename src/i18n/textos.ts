@@ -36,6 +36,7 @@ export const textos = {
     tema: "Cambiar entre tema claro y oscuro",
     hola: "Hola, soy Vicente",
     retrato: "Retrato ilustrado de Vicente",
+    ventana: "Ventana de editor con Vicente.java: Vicente Priego, analista programador y arquitecto, con Java desde 2001. Spring Boot, Camunda 8 y Vaadin.",
     presentacion: [
       "Soy analista programador y arquitecto de software en Mercedes-Benz, en Madrid. Programo en Java desde 2001 y me dedico a ello profesionalmente desde 2014: microservicios con Spring Boot, DDD y arquitectura hexagonal.",
       "Me interesan especialmente la orquestación de procesos con Camunda 8 y BPMN, las aplicaciones con Vaadin y el desarrollo asistido por IA. Lo que voy aprendiendo lo cuento en JavaCadabra.",
@@ -88,6 +89,7 @@ export const textos = {
     tema: "Switch between light and dark theme",
     hola: "Hi, I'm Vicente",
     retrato: "Illustrated portrait of Vicente",
+    ventana: "Editor window with Vicente.java: Vicente Priego, analyst developer and architect, using Java since 2001. Spring Boot, Camunda 8 and Vaadin.",
     presentacion: [
       "I'm an analyst developer and software architect at Mercedes-Benz, in Madrid. I've been coding in Java since 2001, and professionally since 2014: microservices with Spring Boot, DDD and hexagonal architecture.",
       "I'm especially into process orchestration with Camunda 8 and BPMN, Vaadin applications and AI-assisted development. I write about what I learn on JavaCadabra (in Spanish).",
