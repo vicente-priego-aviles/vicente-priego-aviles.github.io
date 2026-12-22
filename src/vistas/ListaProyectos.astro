@@ -29,10 +29,10 @@ const grupos = AREAS.map((area) => ({ area, lista: todos.filter((p) => p.data.ar
       grupos.map(({ area, lista }) => (
         <section aria-labelledby={`area-${area}`}>
           <h2 id={`area-${area}`}>{t.areas[area]}</h2>
-          <ul class="rejilla">
+          <ul class:list={["rejilla", { una: lista.length === 1, dos: lista.length === 2 || lista.length === 4 }]}>
             {lista.map((p) => (
               <li>
-                <Tarjeta idioma={idioma} proyecto={p} />
+                <Tarjeta idioma={idioma} proyecto={p} ancha={lista.length === 1} />
               </li>
             ))}
           </ul>
@@ -43,6 +43,15 @@ const grupos = AREAS.map((area) => ({ area, lista: todos.filter((p) => p.data.ar
 </Base>
 
 <style>
+  /* Sin huecos: una tarjeta ocupa la fila y dos o cuatro van en dos columnas */
+  .una {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 720px) {
+    .dos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .arriba {
     margin-top: 3rem;
   }

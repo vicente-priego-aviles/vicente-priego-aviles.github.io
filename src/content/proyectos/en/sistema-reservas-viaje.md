@@ -1,6 +1,8 @@
 ---
-titulo: sistema-reservas-viaje
+titulo: Travel booking system
 resumen: Flight, hotel and car bookings orchestrated with Camunda 8. Six microservices with hexagonal architecture and DDD, parallel bookings and Saga compensations.
+corto: "Flights, hotels and cars in six microservices, orchestrated with Camunda 8 and the Saga pattern."
+miniatura: /imagenes/tarjetas/sistema-reservas-viaje.webp
 area: camunda
 tecnologias: [Java 25, Spring Boot 4.1, Camunda 8.9, BPMN, jMolecules, Docker]
 repo: https://github.com/java-cadabra/sistema-reservas-viaje

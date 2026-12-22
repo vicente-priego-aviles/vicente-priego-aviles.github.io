@@ -8,6 +8,10 @@ export const AREAS = ["ia", "camunda", "spring", "divulgacion", "personal"] as c
 /** El id de una ficha es «<idioma>/<repo>»; el slug de la URL es el nombre del repo. */
 export const slugDe = (p: Proyecto) => p.id.split("/").slice(1).join("/");
 
+/** El nombre del repo, solo si el título no lo dice ya. */
+export const nombreRepo = (p: Proyecto) =>
+  p.data.titulo.toLowerCase().replaceAll(" ", "-") === slugDe(p) ? null : slugDe(p);
+
 export async function proyectos(idioma: Idioma): Promise<Proyecto[]> {
   const todos = await getCollection("proyectos", (p) => p.id.startsWith(`${idioma}/`));
   return todos.sort((a, b) => a.data.orden - b.data.orden);

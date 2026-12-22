@@ -1,6 +1,8 @@
 ---
-titulo: spring-petclinic-vaadin-flow-vitaminized
+titulo: Spring PetClinic with Vaadin
 resumen: Spring PetClinic on Vaadin Flow extended with medical records and calendar appointments, built with the Devin agent under my review.
+corto: "The Spring clinic on Vaadin Flow, with medical records and an appointment calendar."
+miniatura: /imagenes/tarjetas/spring-petclinic-vaadin-flow-vitaminized.webp
 area: spring
 tecnologias: [Java 21, Spring Boot 3.4, Vaadin 24.7, Devin]
 repo: https://github.com/vicente-priego-aviles/spring-petclinic-vaadin-flow-vitaminized

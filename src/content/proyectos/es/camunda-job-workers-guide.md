@@ -1,6 +1,8 @@
 ---
-titulo: camunda-job-workers-guide
+titulo: Guía de job workers de Camunda 8
 resumen: Guía paso a paso de job workers en Camunda 8 Self-Managed con Spring Boot. Conceptos, entorno con Docker Compose y primeros workers.
+corto: "Paso a paso: conceptos, entorno con Docker Compose y primeros workers con Spring Boot."
+miniatura: /imagenes/tarjetas/camunda-job-workers-guide.webp
 area: camunda
 tecnologias: [Java 25, Spring Boot 3.5, Camunda 8.8, BPMN, Docker Compose]
 repo: https://github.com/vicente-priego-aviles/camunda-job-workers-guide

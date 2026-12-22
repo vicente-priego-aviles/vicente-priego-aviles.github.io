@@ -1,33 +1,47 @@
 ---
+import Icono from "./Icono.astro";
 import { ruta, type Idioma } from "../i18n/textos";
-import { slugDe, type Proyecto } from "../lib/proyectos";
+import { nombreRepo, slugDe, type Proyecto } from "../lib/proyectos";
 
 interface Props {
   idioma: Idioma;
   proyecto: Proyecto;
   nivel?: "h2" | "h3";
+  // Portada: una frase y cuatro etiquetas
+  breve?: boolean;
+  // Sola en su fila: la imagen va al lado del texto
+  ancha?: boolean;
 }
 
-const { idioma, proyecto, nivel = "h3" } = Astro.props;
-const { titulo, resumen, tecnologias } = proyecto.data;
+const { idioma, proyecto, nivel = "h3", breve = false, ancha = false } = Astro.props;
+const { titulo, resumen, corto, tecnologias, miniatura, icono } = proyecto.data;
+const repo = nombreRepo(proyecto);
 const Titulo = nivel;
 ---
 
-<article class="tarjeta">
-  <Titulo class="titulo">
-    <a href={ruta(idioma, "proyectos", slugDe(proyecto))}>{titulo}</a>
-  </Titulo>
-  <p>{resumen}</p>
-  <ul class="etiquetas" aria-label={idioma === "es" ? "Tecnologías" : "Technologies"}>
-    {tecnologias.map((t) => <li>{t}</li>)}
-  </ul>
+<article class:list={["tarjeta", { ancha }]}>
+  <div class="cabecera">
+    {miniatura ? <img src={miniatura} alt="" width="760" height="380" loading="lazy" decoding="async" /> : icono && <Icono nombre={icono} lado={96} />}
+  </div>
+  <div class="cuerpo">
+    <Titulo class="titulo">
+      <a href={ruta(idioma, "proyectos", slugDe(proyecto))}>{titulo}</a>
+    </Titulo>
+    {repo && <p class="repo mono">{repo}</p>}
+    <p class="resumen">{breve ? corto : resumen}</p>
+    <ul class="etiquetas" aria-label={idioma === "es" ? "Tecnologías" : "Technologies"}>
+      {(breve ? tecnologias.slice(0, 4) : tecnologias).map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
 </article>
 
 <style>
   .tarjeta {
     position: relative;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    padding: 1.1rem 1.2rem 1.2rem;
+    overflow: hidden;
     background: var(--superficie);
     border: 1px solid var(--borde);
     border-radius: var(--radio);
@@ -37,11 +51,31 @@ const Titulo = nivel;
   .tarjeta:focus-within {
     border-color: var(--acento);
   }
+  .cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 2 / 1;
+    border-bottom: 1px solid var(--borde);
+    background: color-mix(in srgb, var(--acento) 12%, var(--superficie));
+    color: var(--acento);
+  }
+  .cabecera img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #ffffff;
+  }
+  .cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem 1.2rem 1.2rem;
+  }
   .titulo {
-    font-size: 1.05rem;
-    margin: 0 0 0.4rem;
-    font-family: var(--fuente-mono);
-    font-weight: 400;
+    margin: 0;
+    font-size: 1.1rem;
   }
   .titulo a {
     color: var(--texto);
@@ -54,8 +88,35 @@ const Titulo = nivel;
     inset: 0;
     border-radius: var(--radio);
   }
-  p {
+  .repo {
+    margin: 0.15rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+  .resumen {
+    margin: 0.5rem 0 1rem;
     color: var(--texto-suave);
     font-size: 0.95rem;
+  }
+  .etiquetas {
+    margin-top: auto;
+  }
+  @media (min-width: 720px) {
+    .ancha {
+      flex-direction: row;
+    }
+    .ancha .cabecera {
+      flex: 0 0 45%;
+      border-right: 1px solid var(--borde);
+      border-bottom: 0;
+    }
+    .ancha .cuerpo {
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .ancha .etiquetas {
+      margin-top: 0;
+    }
   }
 </style>

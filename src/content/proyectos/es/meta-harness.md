@@ -1,6 +1,8 @@
 ---
 titulo: meta-harness
 resumen: Software factory para Claude Code. Memoria del proyecto en Obsidian, carriles de trabajo FTD y ASDD, hooks que calculan el riesgo de cada cambio, revisión con subagentes de contexto limpio y menos tokens, medido.
+corto: "Software factory para Claude Code: memoria del proyecto, control del riesgo y revisión con subagentes."
+icono: fabrica
 area: ia
 tecnologias: [Claude Code, Node.js, Python, Obsidian]
 repo: https://github.com/java-cadabra/meta-harness-factory

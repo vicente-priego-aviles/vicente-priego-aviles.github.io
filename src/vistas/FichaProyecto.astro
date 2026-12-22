@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import Conejo from "../components/Conejo.astro";
 import Icono from "../components/Icono.astro";
 import { ruta, textos, type Idioma } from "../i18n/textos";
-import { slugDe, type Proyecto } from "../lib/proyectos";
+import { nombreRepo, slugDe, type Proyecto } from "../lib/proyectos";
 
 interface Props {
   idioma: Idioma;
@@ -31,7 +31,8 @@ const otro: Idioma = idioma === "es" ? "en" : "es";
   <article class="contenedor">
     <p class="miga"><a href={ruta(idioma, "proyectos")}>← {t.volver}</a></p>
     <p class="suave mono area">{t.areas[area]}</p>
-    <h1 class="mono">{titulo}</h1>
+    <h1>{titulo}</h1>
+    {nombreRepo(proyecto) && <p class="suave mono repo">{nombreRepo(proyecto)}</p>}
     <p class="texto entrada">{resumen}</p>
     <ul class="etiquetas" aria-label={idioma === "es" ? "Tecnologías" : "Technologies"}>
       {tecnologias.map((x) => <li>{x}</li>)}
@@ -77,8 +78,13 @@ const otro: Idioma = idioma === "es" ? "en" : "es";
     font-size: 0.85rem;
   }
   h1 {
-    font-weight: 400;
+    margin-bottom: 0.4rem;
     font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  }
+  .repo {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
   }
   .entrada {
     font-size: 1.15rem;

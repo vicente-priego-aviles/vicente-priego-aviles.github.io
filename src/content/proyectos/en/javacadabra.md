@@ -1,6 +1,8 @@
 ---
 titulo: JavaCadabra
 resumen: Hands-on courses and articles in Spanish about Java, architecture and processes. Every chapter has an exercise with its solution and review questions.
+corto: "Hands-on courses and articles in Spanish about Java, architecture and processes."
+miniatura: /imagenes/tarjetas/javacadabra.webp
 area: divulgacion
 tecnologias: [Java, Astro, Starlight, TypeScript, Python, GitHub Actions]
 repo: https://github.com/java-cadabra/java-cadabra.github.io

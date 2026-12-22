@@ -1,6 +1,8 @@
 ---
 titulo: Agent Paradise
 resumen: Agent Skills for frameworks and libraries, checked against their official documentation. Each one targets a pinned version and is measured with blind evals before it ships.
+corto: "Skills for AI agents, checked against the official documentation and measured with blind evals."
+miniatura: /imagenes/tarjetas/agent-paradise.svg
 area: ia
 tecnologias: [Agent Skills, Claude Code, Cursor, Codex]
 repo: https://github.com/agent-paradise/skills

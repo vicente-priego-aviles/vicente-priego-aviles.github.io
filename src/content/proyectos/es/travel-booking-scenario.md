@@ -1,6 +1,8 @@
 ---
-titulo: travel-booking-scenario
+titulo: Reserva de viaje con BPMN
 resumen: Proceso BPMN de reserva de vuelo y hotel con subprocesos de error y de compensación, reintentos de tarjeta y notificaciones al cliente, sobre Camunda 8.5 con Docker Compose.
+corto: "Un proceso de vuelo y hotel con errores, compensaciones y reintentos."
+icono: avion
 area: camunda
 tecnologias: [Java 17, Spring Boot 3.3, Camunda 8.5, BPMN, Docker Compose]
 repo: https://github.com/vicente-priego-aviles/travel-booking-scenario

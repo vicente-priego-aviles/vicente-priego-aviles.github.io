@@ -1,6 +1,8 @@
 ---
-titulo: bartop-arcade
+titulo: Bartop arcade
 resumen: The catalogue of games tested on my bartop arcade (Raspberry Pi 3 + RetroPie, two-player panel), generated from Obsidian with Python.
+corto: "The games tested on my Raspberry Pi arcade machine, in a web catalogue."
+miniatura: /imagenes/tarjetas/bartop-arcade.webp
 area: personal
 tecnologias: [Python, HTML, Obsidian, Raspberry Pi, RetroPie]
 repo: https://github.com/vicente-priego-aviles/bartop-arcade

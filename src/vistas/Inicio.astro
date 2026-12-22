@@ -41,7 +41,7 @@ const lista = await destacados(idioma);
   <section class="contenedor" aria-labelledby="destacados">
     <h2 id="destacados">{t.destacados}</h2>
     <ul class="rejilla">
-      {lista.map((p) => <li><Tarjeta idioma={idioma} proyecto={p} /></li>)}
+      {lista.map((p) => <li><Tarjeta idioma={idioma} proyecto={p} breve /></li>)}
     </ul>
     <p class="mas"><a href={ruta(idioma, "proyectos")}>{t.todos} →</a></p>
   </section>

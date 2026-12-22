@@ -8,6 +8,11 @@ const proyectos = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
+    // Una frase, para la tarjeta de la portada
+    corto: z.string().max(110),
+    // Cabecera de la tarjeta: una imagen de 760 × 380 o, si no hay, un icono
+    miniatura: z.string().optional(),
+    icono: z.enum(["fabrica", "tarjeta", "avion"]).optional(),
     area: z.enum(["ia", "camunda", "spring", "divulgacion", "personal"]),
     tecnologias: z.array(z.string()),
     repo: z.url(),

@@ -1,6 +1,8 @@
 ---
 titulo: Agent Paradise
 resumen: Skills en inglés para agentes de IA sobre frameworks y bibliotecas, contrastadas con su documentación oficial. Cada una es para una versión concreta y se mide con evaluaciones a ciegas antes de publicarse.
+corto: "Skills para agentes de IA, contrastadas con la documentación oficial y medidas a ciegas."
+miniatura: /imagenes/tarjetas/agent-paradise.svg
 area: ia
 tecnologias: [Agent Skills, Claude Code, Cursor, Codex]
 repo: https://github.com/agent-paradise/skills

@@ -1,6 +1,8 @@
 ---
 titulo: JavaCadabra
 resumen: Cursos prácticos y artículos en español sobre Java, arquitectura y procesos. Cada capítulo lleva una práctica con solución y preguntas de repaso.
+corto: "Cursos prácticos y artículos en español sobre Java, arquitectura y procesos."
+miniatura: /imagenes/tarjetas/javacadabra.webp
 area: divulgacion
 tecnologias: [Java, Astro, Starlight, TypeScript, Python, GitHub Actions]
 repo: https://github.com/java-cadabra/java-cadabra.github.io

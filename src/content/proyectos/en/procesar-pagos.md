@@ -1,6 +1,8 @@
 ---
-titulo: procesar-pagos
+titulo: Processing payments with Camunda 8
 resumen: First steps with Camunda 8 and Spring Boot. Deploys a process model, starts an instance and handles a service task.
+corto: "First steps: deploy a process, start an instance and handle a task."
+icono: tarjeta
 area: camunda
 tecnologias: [Java 21, Spring Boot 3.4, Camunda 8.7, BPMN]
 repo: https://github.com/vicente-priego-aviles/procesar-pagos
