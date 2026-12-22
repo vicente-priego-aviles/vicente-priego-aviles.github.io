@@ -8,7 +8,7 @@ const proyectos = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
-    area: z.enum(["ia", "camunda", "spring", "personal"]),
+    area: z.enum(["ia", "camunda", "spring", "divulgacion", "personal"]),
     tecnologias: z.array(z.string()),
     repo: z.url(),
     web: z.url().optional(),

@@ -16,7 +16,7 @@ const t = textos[idioma];
 const { titulo, resumen, tecnologias, repo, web, webTexto, area, diagrama, imagen } = proyecto.data;
 const { Content } = await render(proyecto);
 // El segundo botón: el conejo si va a JavaCadabra, el libro si va a una guía, el gráfico si va a los resultados de un repo y el globo en los demás
-const destino = web && (/javacadabra/i.test(web) ? "javacadabra" : web.endsWith("-guide") ? "cursos" : web.startsWith("https://github.com/") ? "resultados" : "web");
+const destino = web && ((/javacadabra/i.test(web) || /^https:\/\/java-cadabra\.github\.io\/(en\/)?$/.test(web)) ? "javacadabra" : web.endsWith("-guide") ? "cursos" : web.startsWith("https://github.com/") ? "resultados" : "web");
 const otro: Idioma = idioma === "es" ? "en" : "es";
 ---
 
