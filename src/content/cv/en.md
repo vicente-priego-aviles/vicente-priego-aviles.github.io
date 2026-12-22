@@ -6,49 +6,49 @@ lugar: "Madrid, Spain"
 
 ## Profile
 
-Software developer and architect at Mercedes-Benz. I have been coding in Java since 2001, and professionally since 2015: microservices with Spring Boot, DDD and hexagonal architecture. I have also been a backend team lead. I am interested in process orchestration with Camunda 8, Vaadin applications and AI-assisted development.
+Software developer and architect at Mercedes-Benz. I have been coding in Java since 2001, and professionally since 2015: microservices with Spring Boot, DDD and hexagonal architecture. I have also been a backend team lead. I am interested in process orchestration with Camunda 8 and BPMN, Vaadin applications and AI-assisted development.
 
 ## Experience
 
-### Mercedes-Benz
+### <span class="logo"><img src="/imagenes/empresas/mercedes-benz.png" alt="" /></span>Mercedes-Benz
 
 **Software developer and architect** · May 2021 – present
 
 - Since January 2026, I have designed the architecture and developed the backend of an internal application with Spring Boot and JPA, applying DDD and CQRS.
 - From 2021 to 2025, I worked on PRISMA, the visualisation and reporting application for the plants' production lines. Backend team lead. I took part in migrating modules to microservices, including their security, and maintained the visualisation and reporting modules.
 
-### Ibermática
+### <span class="logo"><img src="/imagenes/empresas/ibermatica.png" alt="" /></span>Ibermática
 
 **Software developer** · August 2020 – May 2021
 
 - Microservices with Spring Boot, DDD and hexagonal architecture for Daimler: analysis of faults reported by vehicle control units, used to claim their cost back from suppliers.
 
-### Agencia Notarial de Certificación
+### <span class="logo"><img src="/imagenes/empresas/agencia-notarial.png" alt="" /></span>Agencia Notarial de Certificación
 
 **Developer** · July 2020
 
 - Web development in Java with Struts for the technology company of the Spanish notaries.
 
-### Randstad Technologies
+### <span class="logo"><img src="/imagenes/empresas/randstad.png" alt="" /></span>Randstad Technologies
 
 **Software developer** · November 2019 – April 2020
 
 - REST services with Spring Boot for Equifax: management and invoicing of procedures with the Spanish land, company and traffic registries.
 
-### Viewnext (IBM Group)
+### <span class="logo"><img src="/imagenes/empresas/viewnext.png" alt="" /></span>Viewnext (IBM Group)
 
 **Software developer** · July 2016 – October 2019
 
 - El Corte Inglés, department stores: development and maintenance of around 40 REST microservices for point-of-sale terminals, online sales and mobile payments, and their releases to production.
 - Crédito y Caución (Atradius Group), credit insurance: web applications and microservices with Java and Spring.
 
-### Norma 4 (Aubay Group)
+### <span class="logo"><img src="/imagenes/empresas/norma-4.png" alt="" /></span>Norma 4 (Aubay Group)
 
 **Developer** · April 2015 – June 2016
 
 - Banking applications in Java for Geoban (Banco Santander). I joined as a junior developer and moved up to senior.
 
-### Before software
+### <span class="logo"><span class="camion"></span></span>Before software
 
 1996 – 2013
 

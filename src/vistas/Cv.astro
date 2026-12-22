@@ -1,5 +1,5 @@
 ---
-// CV en la web; al imprimirla sale el PDF de public/cv/ (A4, tema claro, sin cabecera ni pie).
+// CV en la web; al imprimirla sale el PDF de public/cv/ (A4, tema claro, sin cabecera, pie ni ventana de código).
 import { getEntry, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Icono from "../components/Icono.astro";
@@ -21,8 +21,12 @@ const corta = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\
 
 <Base idioma={idioma} titulo={t.cvTitulo} descripcion={`${t.cvTitulo}: ${nombre}, ${puesto}. ${lugar}.`} alternativa={ruta(idioma === "es" ? "en" : "es", "cv")} activa="cv">
   <article class="contenedor cv">
-    <header>
-      <h1>{nombre}</h1>
+    <header class="datos">
+      <div>
+      <div class="saludo">
+        <img class="retrato" src="/vicente-corbata.webp" alt={t.retrato} width="440" height="440" />
+        <h1>{nombre}</h1>
+      </div>
       <p class="puesto">{puesto} · {lugar}</p>
       <ul class="contacto">
         <li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
@@ -33,17 +37,64 @@ const corta = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\
       <div class="acciones">
         <a class="boton boton-principal" href={`/cv/cv-vicente-priego-${idioma}.pdf`} download><Icono nombre="cv" />{t.cvDescargar}</a>
       </div>
+      </div>
+      <img class="ventana" src={`/imagenes/vicente-java.${idioma}.svg`} alt={t.ventana} width="540" height="492" />
     </header>
     <div class="cuerpo">
       <Content />
     </div>
+    <p class="suave marcas">{t.cvMarcas}</p>
   </article>
 </Base>
 
 <style>
   .cv {
-    max-width: 50rem;
+    max-width: 56rem;
     margin-top: 3rem;
+  }
+  .datos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .saludo {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 0.9rem;
+  }
+  .saludo h1 {
+    margin: 0;
+  }
+  .retrato {
+    flex: none;
+    width: 7.5rem;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    background: #ffffff;
+  }
+  @media (max-width: 480px) {
+    .saludo {
+      gap: 1rem;
+    }
+    .retrato {
+      width: 5.5rem;
+    }
+  }
+  .ventana {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 18px 40px -18px rgb(15 23 42 / 0.45);
+  }
+  @media (max-width: 860px) {
+    .datos {
+      display: block;
+    }
+    .ventana {
+      display: none;
+    }
   }
   .puesto {
     margin-bottom: 0.4rem;
@@ -65,6 +116,40 @@ const corta = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\
   }
   .cuerpo :global(h3) {
     margin: 1.5rem 0 0;
+  }
+  /* Los logos llevan fondo blanco en los dos temas: así se ven como los publica cada empresa */
+  .cuerpo :global(h3) {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .cuerpo :global(.logo) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.2rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #ffffff;
+  }
+  .cuerpo :global(.logo img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* Camión de Lucide (ISC) para la etapa de logística, que son dos empresas */
+  .cuerpo :global(.camion) {
+    width: 1.35rem;
+    height: 1.35rem;
+    background: #0f766e;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2018V6a2%202%200%200%200-2-2H4a2%202%200%200%200-2%202v11a1%201%200%200%200%201%201h2%22%20%2F%3E%3Cpath%20d%3D%22M15%2018H9%22%20%2F%3E%3Cpath%20d%3D%22M19%2018h2a1%201%200%200%200%201-1v-3.65a1%201%200%200%200-.22-.624l-3.48-4.35A1%201%200%200%200%2017.52%208H14%22%20%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2218%22%20r%3D%222%22%20%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%222%22%20%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  }
+  .marcas {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
   }
   .cuerpo :global(h3 + p) {
     margin: 0 0 0.4rem;
@@ -99,8 +184,16 @@ const corta = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\
     :global(body > header),
     :global(body > footer),
     :global(.saltar),
+    .ventana,
+    .retrato,
+    .marcas,
+    .cuerpo :global(.logo),
     .acciones {
       display: none;
+    }
+    .datos,
+    .saludo {
+      display: block;
     }
     .cv {
       max-width: none;

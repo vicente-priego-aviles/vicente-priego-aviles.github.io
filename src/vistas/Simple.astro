@@ -19,7 +19,13 @@ const titulo = t.contactoTitulo;
 <Base idioma={idioma} titulo={titulo} alternativa={ruta(otro, pagina)} activa={pagina}>
   <div class="contenedor texto">
     <h1 class="arriba">{titulo}</h1>
-    <p>{t.contactoCorreo} <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.</p>
+    <p>{t.contactoIntro}</p>
+    <p class="correo">
+      <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+      <button class="boton" type="button" id="copiar" data-correo={sitio.correo} data-hecho={t.contactoCopiado} data-error={t.contactoNoCopiado} hidden>{t.contactoCopiar}</button>
+      <span class="suave" role="status" id="copiado"></span>
+    </p>
+    <p>{t.contactoIssues}</p>
     <div class="acciones">
       <a class="boton" href={ruta(idioma, "cv")}><Icono nombre="cv" />{t.nav.cv}</a>
       <a class="boton" href={sitio.github}><Icono nombre="github" />GitHub</a>
@@ -29,8 +35,38 @@ const titulo = t.contactoTitulo;
   </div>
 </Base>
 
+<script>
+  // El botón solo aparece si el navegador permite copiar
+  const boton = document.querySelector<HTMLButtonElement>("#copiar");
+  const aviso = document.querySelector("#copiado");
+  if (boton && aviso && navigator.clipboard) {
+    boton.hidden = false;
+    boton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(boton.dataset.correo!);
+        aviso.textContent = boton.dataset.hecho!;
+      } catch {
+        aviso.textContent = boton.dataset.error!;
+      }
+    });
+  }
+</script>
+
 <style>
   .arriba {
     margin-top: 3rem;
+  }
+  .correo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    font-size: 1.15rem;
+  }
+  .correo span {
+    font-size: 0.95rem;
+  }
+  .boton[hidden] {
+    display: none;
   }
 </style>

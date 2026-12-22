@@ -3,6 +3,7 @@
 //  - rutas reservadas para otras webs del dominio (/bartop-arcade/) ausentes;
 //  - cada página tiene su par en el otro idioma y el selector de idioma (y hreflang) lleva a ese par;
 //  - están todas las páginas esperadas (una ficha por archivo de src/content/proyectos/<idioma>/);
+//  - la imagen para compartir (og:image) existe;
 //  - el tema claro/oscuro: script en línea en <head> y CSS con prefers-color-scheme;
 //  - <html lang> correcto según la ruta;
 //  - todo enlace o recurso interno existe (también el destino de las redirecciones, que no pasan las demás comprobaciones);
@@ -82,6 +83,9 @@ for (const archivo of html) {
   if (hrefSelector !== par) errores.push(`${url}: el selector de idioma lleva a ${hrefSelector ?? "(no hay)"}, se esperaba ${par}`);
   const alterna = new RegExp(`<link[^>]*rel="alternate"[^>]*hreflang="${otro}"[^>]*href="([^"]+)"`).exec(texto)?.[1];
   if (alterna !== SITIO + par) errores.push(`${url}: hreflang="${otro}" apunta a ${alterna ?? "(no hay)"}, se esperaba ${SITIO + par}`);
+
+  const imagen = /<meta property="og:image" content="([^"]+)"/.exec(texto)?.[1];
+  if (!imagen?.startsWith(SITIO) || !existe(imagen.slice(SITIO.length))) errores.push(`${url}: og:image ${imagen ?? "(no hay)"} no existe en dist/`);
 
   // CA5: el tema se fija antes de pintar (script en línea dentro de <head>)
   const head = /<head>([\s\S]*?)<\/head>/.exec(texto)?.[1] ?? "";

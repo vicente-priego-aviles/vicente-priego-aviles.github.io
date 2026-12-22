@@ -50,6 +50,12 @@ const urlOtro = new URL(alternativa, Astro.site);
     <meta property="og:description" content={descripcion ?? t.descripcion} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={idioma === "es" ? "es_ES" : "en_GB"} />
+    <meta property="og:site_name" content={nombre} />
+    <meta property="og:image" content={new URL(`/imagenes/compartir-${idioma}.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.compartir} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       // Tema elegido por el visitante (solo en su navegador); sin elección, manda el sistema.
       (() => {
