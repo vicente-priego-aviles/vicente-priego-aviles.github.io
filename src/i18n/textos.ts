@@ -61,7 +61,7 @@ export const textos = {
       secciones: [
         { icono: "cursos", titulo: "Cursos", texto: "El primero: arquitectura como código con LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
         { icono: "blog", titulo: "Blog", texto: "Artículos sobre arquitectura, Java y sus herramientas.", href: "https://java-cadabra.github.io/blog/" },
-        { icono: "forja", titulo: "forja", texto: "Skills para agentes de IA, medidas con evaluaciones a ciegas.", href: "https://github.com/java-cadabra/forja" },
+        { icono: "palmera", titulo: "Agent Paradise", texto: "Skills para agentes de IA, medidas con evaluaciones a ciegas.", href: "https://github.com/agent-paradise" },
       ],
     },
     cvTitulo: "Currículum",
@@ -113,7 +113,7 @@ export const textos = {
       secciones: [
         { icono: "cursos", titulo: "Courses (in Spanish)", texto: "The first one: architecture as code with LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
         { icono: "blog", titulo: "Blog (in Spanish)", texto: "Articles about architecture, Java and the tools around it.", href: "https://java-cadabra.github.io/blog/" },
-        { icono: "forja", titulo: "forja", texto: "Skills for AI coding agents, measured with blind evals.", href: "https://github.com/java-cadabra/forja" },
+        { icono: "palmera", titulo: "Agent Paradise", texto: "Skills for AI coding agents, measured with blind evals.", href: "https://github.com/agent-paradise" },
       ],
     },
     cvTitulo: "Résumé",

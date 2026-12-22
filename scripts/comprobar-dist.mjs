@@ -5,7 +5,7 @@
 //  - están todas las páginas esperadas (una ficha por archivo de src/content/proyectos/<idioma>/);
 //  - el tema claro/oscuro: script en línea en <head> y CSS con prefers-color-scheme;
 //  - <html lang> correcto según la ruta;
-//  - todo enlace o recurso interno existe;
+//  - todo enlace o recurso interno existe (también el destino de las redirecciones, que no pasan las demás comprobaciones);
 //  - ningún recurso (script, estilo, fuente, imagen) se carga desde otro dominio, tampoco desde <style> o style= en línea.
 // Uso: node scripts/comprobar-dist.mjs [dist]
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -62,6 +62,11 @@ for (const archivo of html) {
   const url = aUrl(archivo);
   const texto = readFileSync(archivo, "utf8");
   if (url === "/404.html") continue;
+  const redirige = /<meta http-equiv="refresh" content="\d+;\s*url=([^"]+)"/.exec(texto)?.[1];
+  if (redirige) {
+    if (!existe(redirige)) errores.push(`${url}: redirige a ${redirige}, que no existe`);
+    continue;
+  }
 
   const idioma = url.startsWith("/en/") ? "en" : "es";
   const lang = /<html[^>]*\slang="([^"]+)"/.exec(texto)?.[1];

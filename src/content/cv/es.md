@@ -57,7 +57,7 @@ Analista programador y arquitecto de software en Mercedes-Benz. Programo en Java
 ## Proyectos propios
 
 - **[Agent Paradise](https://github.com/agent-paradise)**: skills en inglés para agentes de programación, contrastadas con la documentación oficial y medidas con evaluaciones a ciegas.
-- **[meta-harness](https://github.com/java-cadabra/meta-harness-factory)**: software factory para Claude Code, con memoria del proyecto, controles según el riesgo y revisión con subagentes.
+- **[meta-harness](https://java-cadabra.github.io/meta-harness-factory/)**: software factory para Claude Code, con memoria del proyecto, controles según el riesgo y revisión con subagentes.
 - **[JavaCadabra](https://java-cadabra.github.io/)**: blog y cursos de Java en español, con proyectos de referencia en Spring Boot y Camunda 8.
 
 ## Tecnologías

@@ -57,7 +57,7 @@ Software developer and architect at Mercedes-Benz. I have been coding in Java si
 ## Personal projects
 
 - **[Agent Paradise](https://github.com/agent-paradise)**: agent skills for coding agents, checked against the official documentation and measured with blind evals.
-- **[meta-harness](https://github.com/java-cadabra/meta-harness-factory)**: a software factory for Claude Code, with project memory, risk-based checks and review by subagents.
+- **[meta-harness](https://java-cadabra.github.io/meta-harness-factory/)**: a software factory for Claude Code, with project memory, risk-based checks and review by subagents.
 - **[JavaCadabra](https://java-cadabra.github.io/en/)**: a Java blog and courses in Spanish, with reference projects in Spring Boot and Camunda 8.
 
 ## Technologies
