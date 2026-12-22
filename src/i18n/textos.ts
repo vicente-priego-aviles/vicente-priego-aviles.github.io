@@ -37,7 +37,7 @@ export const textos = {
     hola: "Hola, soy Vicente",
     retrato: "Retrato ilustrado de Vicente",
     presentacion: [
-      "Soy analista programador y arquitecto de software en Mercedes-Benz, en Madrid. Llevo desde 2014 desarrollando en Java: microservicios con Spring Boot, DDD y arquitectura hexagonal.",
+      "Soy analista programador y arquitecto de software en Mercedes-Benz, en Madrid. Programo en Java desde 2001 y me dedico a ello profesionalmente desde 2014: microservicios con Spring Boot, DDD y arquitectura hexagonal.",
       "Me interesan especialmente la orquestación de procesos con Camunda 8 y BPMN, las aplicaciones con Vaadin y el desarrollo asistido por IA. Lo que voy aprendiendo lo cuento en JavaCadabra.",
     ],
     destacados: "Proyectos destacados",
@@ -89,7 +89,7 @@ export const textos = {
     hola: "Hi, I'm Vicente",
     retrato: "Illustrated portrait of Vicente",
     presentacion: [
-      "I'm an analyst developer and software architect at Mercedes-Benz, in Madrid. I've been building with Java since 2014: microservices with Spring Boot, DDD and hexagonal architecture.",
+      "I'm an analyst developer and software architect at Mercedes-Benz, in Madrid. I've been coding in Java since 2001, and professionally since 2014: microservices with Spring Boot, DDD and hexagonal architecture.",
       "I'm especially into process orchestration with Camunda 8 and BPMN, Vaadin applications and AI-assisted development. I write about what I learn on JavaCadabra (in Spanish).",
     ],
     destacados: "Featured projects",
