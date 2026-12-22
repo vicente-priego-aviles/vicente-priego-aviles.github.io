@@ -15,7 +15,7 @@ const t = textos[idioma];
 const lista = await destacados(idioma);
 ---
 
-<Base idioma={idioma} alternativa={ruta(idioma === "es" ? "en" : "es", "inicio")} activa="inicio">
+<Base idioma={idioma} alternativa={ruta(idioma === "es" ? "en" : "es", "inicio")} activa="inicio" conPersona>
   <section class="contenedor presentacion">
     <div class="presentacion-texto">
       <div class="saludo">

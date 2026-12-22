@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vicente-priego-aviles.github.io/sitemap.xml

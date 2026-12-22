@@ -50,6 +50,12 @@ export const textos = {
       divulgacion: "Cursos y blog",
       personal: "Personal",
     },
+    proyectosDescripcion:
+      "Proyectos de Vicente Priego Avilés: microservicios con Spring Boot, procesos con Camunda 8 y BPMN, Vaadin y herramientas para agentes de IA.",
+    anterior: "Anterior",
+    siguiente: "Siguiente",
+    otrosProyectos: "Otros proyectos",
+    compartirFicha: "de Vicente Priego Avilés",
     proyectosTitulo: "Proyectos",
     proyectosIntro:
       "Proyectos propios en GitHub, agrupados por tema. Cada ficha resume qué es, con qué está hecho y dónde verlo.",
@@ -68,6 +74,7 @@ export const textos = {
     cvTitulo: "Currículum",
     cvDescargar: "Descargar en PDF",
     cvMarcas: "Los logotipos son marcas de sus respectivas empresas y solo identifican dónde he trabajado.",
+    contactoDescripcion: "Cómo contactar con Vicente Priego Avilés, analista programador y arquitecto de software en Madrid: correo, GitHub y JavaCadabra.",
     contactoTitulo: "Contacto",
     contactoIntro: "Escríbeme si quieres hablar de Java, de Camunda 8 o de alguno de mis proyectos, en español o en inglés.",
     contactoIssues: "¿Has encontrado un error en un proyecto? Mejor abre una issue en mi repositorio: así lo ve todo el mundo.",
@@ -109,6 +116,12 @@ export const textos = {
       divulgacion: "Courses and blog",
       personal: "Personal",
     },
+    proyectosDescripcion:
+      "Projects by Vicente Priego Avilés: Spring Boot microservices, Camunda 8 and BPMN processes, Vaadin, and tools for AI agents.",
+    anterior: "Previous",
+    siguiente: "Next",
+    otrosProyectos: "Other projects",
+    compartirFicha: "by Vicente Priego Avilés",
     proyectosTitulo: "Projects",
     proyectosIntro:
       "My own projects on GitHub, grouped by topic. Each page sums up what it is, what it's built with and where to see it.",
@@ -127,6 +140,7 @@ export const textos = {
     cvTitulo: "Résumé",
     cvDescargar: "Download as PDF",
     cvMarcas: "Logos are trademarks of their respective companies and only identify where I have worked.",
+    contactoDescripcion: "How to contact Vicente Priego Avilés, software developer and architect in Madrid: email, GitHub and JavaCadabra.",
     contactoTitulo: "Contact",
     contactoIntro: "Write to me if you want to talk about Java, Camunda 8 or any of my projects, in Spanish or English.",
     contactoIssues: "Found a bug in a project? Please open an issue in my repository, so everyone can see it.",

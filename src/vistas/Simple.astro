@@ -16,7 +16,7 @@ const otro: Idioma = idioma === "es" ? "en" : "es";
 const titulo = t.contactoTitulo;
 ---
 
-<Base idioma={idioma} titulo={titulo} alternativa={ruta(otro, pagina)} activa={pagina}>
+<Base idioma={idioma} titulo={titulo} descripcion={t.contactoDescripcion} alternativa={ruta(otro, pagina)} activa={pagina}>
   <div class="contenedor texto">
     <h1 class="arriba">{titulo}</h1>
     <p>{t.contactoIntro}</p>

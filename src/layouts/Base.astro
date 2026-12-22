@@ -3,7 +3,7 @@ import { Font } from "astro:assets";
 import "../styles/global.css";
 import Cabecera from "../components/Cabecera.astro";
 import Pie from "../components/Pie.astro";
-import { textos, type ClaveRuta, type Idioma } from "../i18n/textos";
+import { ruta, sitio, textos, type ClaveRuta, type Idioma } from "../i18n/textos";
 
 interface Props {
   idioma: Idioma;
@@ -15,15 +15,40 @@ interface Props {
   conDiagramas?: boolean;
   /** Sin URL canónica ni alternativas (página 404) */
   sinCanonica?: boolean;
+  /** Imagen para compartir (1200 × 630); sin ella, la general */
+  compartir?: { src: string; alt: string };
+  /** Datos estructurados de la persona (portada y CV) */
+  conPersona?: boolean;
 }
 
-const { idioma, titulo, descripcion, alternativa, activa, conDiagramas = false, sinCanonica = false } = Astro.props;
+const { idioma, titulo, descripcion, alternativa, activa, conDiagramas = false, sinCanonica = false, compartir, conPersona = false } = Astro.props;
 const t = textos[idioma];
 const nombre = "Vicente Priego Avilés";
 const tituloCompleto = titulo ? `${titulo} · ${nombre}` : `${nombre} · ${t.titular.split(" · ")[0]}`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const otro: Idioma = idioma === "es" ? "en" : "es";
 const urlOtro = new URL(alternativa, Astro.site);
+const imagen = compartir ?? { src: `/imagenes/compartir-${idioma}.png`, alt: t.compartir };
+const absoluta = (r: string) => new URL(r, Astro.site).href;
+// schema.org: solo lo que ya dice la web (textos fijos, sin nada que escapar)
+const persona = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonica.href,
+  inLanguage: idioma,
+  mainEntity: {
+    "@type": "Person",
+    "@id": absoluta("/#vicente"),
+    name: nombre,
+    url: absoluta(ruta(idioma, "inicio")),
+    image: absoluta("/vicente.webp"),
+    jobTitle: t.titular.split(" · ")[0],
+    worksFor: { "@type": "Organization", name: "Mercedes-Benz" },
+    homeLocation: { "@type": "City", name: "Madrid" },
+    knowsAbout: ["Java", "Spring Boot", "Camunda 8", "BPMN", "Vaadin", "DDD"],
+    sameAs: [sitio.github, sitio.javacadabra.es, sitio.linkedin].filter(Boolean),
+  },
+};
 ---
 
 <!doctype html>
@@ -51,11 +76,12 @@ const urlOtro = new URL(alternativa, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={idioma === "es" ? "es_ES" : "en_GB"} />
     <meta property="og:site_name" content={nombre} />
-    <meta property="og:image" content={new URL(`/imagenes/compartir-${idioma}.png`, Astro.site)} />
+    <meta property="og:image" content={absoluta(imagen.src)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.compartir} />
+    <meta property="og:image:alt" content={imagen.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {conPersona && <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />}
     <script is:inline>
       // Tema elegido por el visitante (solo en su navegador); sin elección, manda el sistema.
       (() => {

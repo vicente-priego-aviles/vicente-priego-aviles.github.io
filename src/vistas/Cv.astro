@@ -19,7 +19,7 @@ const inicio = new URL(ruta(idioma, "inicio"), Astro.site).href;
 const corta = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
 ---
 
-<Base idioma={idioma} titulo={t.cvTitulo} descripcion={`${t.cvTitulo}: ${nombre}, ${puesto}. ${lugar}.`} alternativa={ruta(idioma === "es" ? "en" : "es", "cv")} activa="cv">
+<Base idioma={idioma} titulo={t.cvTitulo} descripcion={`${t.cvTitulo}: ${nombre}, ${puesto}. ${lugar}.`} alternativa={ruta(idioma === "es" ? "en" : "es", "cv")} activa="cv" conPersona>
   <article class="contenedor cv">
     <header class="datos">
       <div>

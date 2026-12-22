@@ -3,7 +3,8 @@
 //  - rutas reservadas para otras webs del dominio (/bartop-arcade/) ausentes;
 //  - cada página tiene su par en el otro idioma y el selector de idioma (y hreflang) lleva a ese par;
 //  - están todas las páginas esperadas (una ficha por archivo de src/content/proyectos/<idioma>/);
-//  - la imagen para compartir (og:image) existe;
+//  - la imagen para compartir (og:image) existe (las de las fichas las hace tools/generar-compartir.mjs de escaparate-dev);
+//  - el mapa del sitio tiene todas las páginas y ninguna de más;
 //  - el tema claro/oscuro: script en línea en <head> y CSS con prefers-color-scheme;
 //  - <html lang> correcto según la ruta;
 //  - todo enlace o recurso interno existe (también el destino de las redirecciones, que no pasan las demás comprobaciones);
@@ -104,6 +105,13 @@ for (const [idioma, base] of [["es", "/proyectos/"], ["en", "/en/projects/"]]) {
   }
 }
 
+// Mapa del sitio: las mismas páginas que dist/, sin la 404 ni las redirecciones
+const mapa = existsSync(join(DIST, "sitemap.xml")) ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
+const enMapa = new Set([...mapa.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITIO, "")));
+const enDist = html.filter((a) => !/http-equiv="refresh"/.test(readFileSync(a, "utf8"))).map(aUrl).filter((u) => u !== "/404.html");
+for (const u of enDist) if (!enMapa.has(u)) errores.push(`sitemap.xml: falta ${u}`);
+for (const u of enMapa) if (!enDist.includes(u)) errores.push(`sitemap.xml: ${u} no existe`);
+
 for (const archivo of html) {
   const url = aUrl(archivo);
   const texto = readFileSync(archivo, "utf8");
@@ -127,8 +135,8 @@ for (const archivo of html) {
   for (const css of enLinea) {
     for (const [m] of css.matchAll(/(url\(\s*["']?|@import\s+["'])(https?:)?\/\/[^)"';]+/g)) errores.push(`${url}: CSS en línea con recurso de terceros ${m}`);
   }
-  // JS en línea (<script> sin src): ninguna URL absoluta a otro dominio
-  for (const [, js] of texto.matchAll(/<script\b(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
+  // JS en línea (<script> sin src; los datos JSON-LD no cargan nada): ninguna URL absoluta a otro dominio
+  for (const [, js] of texto.matchAll(/<script\b(?![^>]*(?:\ssrc=|application\/ld\+json))[^>]*>([\s\S]*?)<\/script>/g)) {
     for (const [m] of js.matchAll(/["'`](https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^"'`]*["'`]/gi)) {
       if (!m.includes(new URL(SITIO).host)) errores.push(`${url}: script en línea con URL a otro dominio ${m.slice(0, 80)}`);
     }

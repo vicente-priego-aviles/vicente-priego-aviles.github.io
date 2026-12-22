@@ -117,11 +117,14 @@ const enlaces: ClaveRuta[] = ["proyectos", "cv", "contacto"];
     font-family: var(--fuente-mono);
   }
   @media (max-width: 560px) {
-    .marca {
+    /* Dos filas: nombre con idioma y tema, y debajo el menú */
+    nav {
+      order: 1;
       flex-basis: 100%;
     }
-    nav {
-      margin-right: auto;
+    nav ul {
+      column-gap: 0.8rem;
+      font-size: 0.95rem;
     }
   }
 </style>
