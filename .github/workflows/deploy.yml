@@ -24,6 +24,10 @@ jobs:
         with:
           python-version: "3.13"
 
+      # pdftotext: el comprobador de privacidad revisa también el texto de los PDF del CV
+      - name: Herramientas para leer PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
       # La lista de textos prohibidos es privada: vive en el secreto PRIVACIDAD_LISTA.
       # Sin el secreto, el comprobador falla y no se publica nada.
       - name: Privacidad del código
