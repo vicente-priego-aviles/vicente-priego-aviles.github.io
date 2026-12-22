@@ -1,0 +1,138 @@
+---
+// CV en la web; al imprimirla sale el PDF de public/cv/ (A4, tema claro, sin cabecera ni pie).
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+import { ruta, sitio, textos, type Idioma } from "../i18n/textos";
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const cv = await getEntry("cv", idioma);
+if (!cv) throw new Error(`Falta src/content/cv/${idioma}.md`);
+const { Content } = await render(cv);
+const { nombre, puesto, lugar } = cv.data;
+const inicio = new URL(ruta(idioma, "inicio"), Astro.site).href;
+const corta = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+
+<Base idioma={idioma} titulo={t.cvTitulo} descripcion={`${t.cvTitulo}: ${nombre}, ${puesto}. ${lugar}.`} alternativa={ruta(idioma === "es" ? "en" : "es", "cv")} activa="cv">
+  <article class="contenedor cv">
+    <header>
+      <h1>{nombre}</h1>
+      <p class="puesto">{puesto} · {lugar}</p>
+      <ul class="contacto">
+        <li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
+        <li><a href={inicio}>{corta(inicio)}</a></li>
+        <li><a href={sitio.github}>{corta(sitio.github)}</a></li>
+        {sitio.linkedin && <li><a href={sitio.linkedin}>{corta(sitio.linkedin)}</a></li>}
+      </ul>
+      <div class="acciones">
+        <a class="boton boton-principal" href={`/cv/cv-vicente-priego-${idioma}.pdf`} download><Icono nombre="cv" />{t.cvDescargar}</a>
+      </div>
+    </header>
+    <div class="cuerpo">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cv {
+    max-width: 50rem;
+    margin-top: 3rem;
+  }
+  .puesto {
+    margin-bottom: 0.4rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .cuerpo :global(h2) {
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--acento);
+  }
+  .cuerpo :global(h3) {
+    margin: 1.5rem 0 0;
+  }
+  .cuerpo :global(h3 + p) {
+    margin: 0 0 0.4rem;
+    color: var(--texto-suave);
+  }
+  .cuerpo :global(ul) {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .cuerpo :global(li) {
+    margin-bottom: 0.35rem;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm 16mm;
+    }
+    :global(:root),
+    :global(:root[data-theme="dark"]),
+    :global(:root:not([data-theme="light"])) {
+      color-scheme: light;
+      --fondo: #ffffff;
+      --texto: #0f172a;
+      --texto-suave: #475569;
+      --acento: #0f766e;
+    }
+    :global(body) {
+      font-size: 9.6pt;
+      line-height: 1.42;
+    }
+    :global(body > header),
+    :global(body > footer),
+    :global(.saltar),
+    .acciones {
+      display: none;
+    }
+    .cv {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin-bottom: 0.1rem;
+      font-size: 19pt;
+    }
+    .puesto,
+    .contacto {
+      font-size: 10pt;
+    }
+    .cuerpo :global(h2) {
+      margin: 0.95rem 0 0.4rem;
+      padding-bottom: 0.1rem;
+      font-size: 12.5pt;
+      break-after: avoid;
+    }
+    .cuerpo :global(h3) {
+      margin-top: 0.6rem;
+      font-size: 10.5pt;
+      break-after: avoid;
+    }
+    .cuerpo :global(h3 + p) {
+      margin-bottom: 0.15rem;
+      break-after: avoid;
+    }
+    .cuerpo :global(li) {
+      margin-bottom: 0.12rem;
+      break-inside: avoid;
+    }
+  }
+</style>

@@ -19,8 +19,8 @@ export const sitio = {
   nombre: "Vicente Priego Avilés",
   github: "https://github.com/vicente-priego-aviles",
   javacadabra: { es: "https://java-cadabra.github.io/", en: "https://java-cadabra.github.io/en/" },
-  // Huecos preparados: se muestran solo cuando tengan valor.
-  correo: null as string | null,
+  correo: "vicente.priego.aviles@gmail.com",
+  // Hueco preparado: se muestra solo cuando tenga valor.
   linkedin: null as string | null,
 };
 
@@ -38,7 +38,7 @@ export const textos = {
     retrato: "Retrato ilustrado de Vicente",
     ventana: "Ventana de editor con Vicente.java: Vicente Priego, analista programador y arquitecto, con Java desde 2001. Spring Boot, Camunda 8 y Vaadin.",
     presentacion: [
-      "Soy analista programador y arquitecto de software en Mercedes-Benz, en Madrid. Programo en Java desde 2001 y me dedico a ello profesionalmente desde 2014: microservicios con Spring Boot, DDD y arquitectura hexagonal.",
+      "Soy analista programador y arquitecto de software en Mercedes-Benz, en Madrid. Programo en Java desde 2001 y me dedico a ello profesionalmente desde 2015: microservicios con Spring Boot, DDD y arquitectura hexagonal.",
       "Me interesan especialmente la orquestación de procesos con Camunda 8 y BPMN, las aplicaciones con Vaadin y el desarrollo asistido por IA. Lo que voy aprendiendo lo cuento en JavaCadabra.",
     ],
     destacados: "Proyectos destacados",
@@ -65,10 +65,9 @@ export const textos = {
       ],
     },
     cvTitulo: "Currículum",
-    cvPreparacion: "Estoy preparando la versión web y el PDF de mi CV. Muy pronto estará aquí.",
+    cvDescargar: "Descargar en PDF",
     contactoTitulo: "Contacto",
-    contactoProximamente: "Contacto: próximamente. Estoy creando una dirección de correo para la web.",
-    contactoMientras: "Mientras tanto, puedes encontrarme en GitHub.",
+    contactoCorreo: "Escríbeme a",
     pie: {
       licencia: "Código bajo licencia MIT; textos y CV, todos los derechos reservados.",
       tipografias: "Tipografías",
@@ -79,9 +78,9 @@ export const textos = {
     noEncontradaTexto: "Esta página no existe o ha cambiado de sitio.",
   },
   en: {
-    titular: "Analyst developer & software architect · Java, Spring Boot, Camunda 8, Vaadin",
+    titular: "Software developer & architect · Java, Spring Boot, Camunda 8, Vaadin",
     descripcion:
-      "Personal website of Vicente Priego Avilés: analyst developer and software architect in Madrid. Java, Spring Boot, Camunda 8 and Vaadin.",
+      "Personal website of Vicente Priego Avilés: software developer and architect in Madrid. Java, Spring Boot, Camunda 8 and Vaadin.",
     saltar: "Skip to content",
     nav: { inicio: "Home", proyectos: "Projects", cv: "CV", contacto: "Contact" },
     otroIdioma: "Español",
@@ -89,9 +88,9 @@ export const textos = {
     tema: "Switch between light and dark theme",
     hola: "Hi, I'm Vicente",
     retrato: "Illustrated portrait of Vicente",
-    ventana: "Editor window with Vicente.java: Vicente Priego, analyst developer and architect, using Java since 2001. Spring Boot, Camunda 8 and Vaadin.",
+    ventana: "Editor window with Vicente.java: Vicente Priego, software developer and architect, using Java since 2001. Spring Boot, Camunda 8 and Vaadin.",
     presentacion: [
-      "I'm an analyst developer and software architect at Mercedes-Benz, in Madrid. I've been coding in Java since 2001, and professionally since 2014: microservices with Spring Boot, DDD and hexagonal architecture.",
+      "I'm a software developer and architect at Mercedes-Benz, in Madrid. I've been coding in Java since 2001, and professionally since 2015: microservices with Spring Boot, DDD and hexagonal architecture.",
       "I'm especially into process orchestration with Camunda 8 and BPMN, Vaadin applications and AI-assisted development. I write about what I learn on JavaCadabra (in Spanish).",
     ],
     destacados: "Featured projects",
@@ -118,10 +117,9 @@ export const textos = {
       ],
     },
     cvTitulo: "Résumé",
-    cvPreparacion: "I'm preparing the web and PDF versions of my CV. It will be here very soon.",
+    cvDescargar: "Download as PDF",
     contactoTitulo: "Contact",
-    contactoProximamente: "Contact: coming soon. I'm setting up an email address for this site.",
-    contactoMientras: "In the meantime, you can find me on GitHub.",
+    contactoCorreo: "Write to me at",
     pie: {
       licencia: "Code under the MIT licence; texts and CV, all rights reserved.",
       tipografias: "Typefaces",

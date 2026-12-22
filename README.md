@@ -8,6 +8,7 @@ Hecha con [Astro](https://astro.build/), sin JavaScript de terceros ni analític
 | Ruta | Qué hay |
 |---|---|
 | `src/content/proyectos/<es\|en>/` | una ficha por proyecto y por idioma |
+| `src/content/cv/`, `public/cv/` | el CV en cada idioma y su PDF; los genera un script, no se editan a mano |
 | `src/i18n/textos.ts` | textos de la interfaz y rutas traducidas |
 | `src/vistas/`, `src/pages/` | páginas (las de `pages/` solo eligen idioma) |
 | `diagramas/` | especificaciones de los diagramas; los SVG están en `public/diagramas/` |

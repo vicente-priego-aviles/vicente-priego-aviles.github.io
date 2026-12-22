@@ -26,4 +26,10 @@ const proyectos = defineCollection({
   }),
 });
 
-export const collections = { proyectos };
+// El CV, uno por idioma. Lo genera tools/generar-cv.mjs de escaparate-dev: no se edita a mano.
+const cv = defineCollection({
+  loader: glob({ base: "./src/content/cv", pattern: "*.md" }),
+  schema: z.object({ nombre: z.string(), puesto: z.string(), lugar: z.string() }),
+});
+
+export const collections = { proyectos, cv };
