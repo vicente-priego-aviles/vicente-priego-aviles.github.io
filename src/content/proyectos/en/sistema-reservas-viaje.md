@@ -23,4 +23,4 @@ A travel booking system with Camunda 8 as the BPMN orchestrator. `servicio-reser
 - DDD with explicit modelling through jMolecules; one aggregate per service (`Cliente`, `ReservaVuelo`, `ReservaHotel`, `ReservaAlquilerCoche`, `Pago`, `ReservaViaje`).
 - Flight, hotel and car bookings in parallel, with automatic compensations (Saga pattern) when something fails.
 - Observability with health checks, metrics and structured logs; deployment with Docker Compose.
-- Unit, integration and architecture tests.
+- First unit and integration tests, on two workers. It is a learning project in progress and most of it is not covered yet.

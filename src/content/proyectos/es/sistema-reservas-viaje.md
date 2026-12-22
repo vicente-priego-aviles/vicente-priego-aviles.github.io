@@ -23,4 +23,4 @@ Un sistema de reservas de viaje con Camunda 8 como orquestador BPMN. `servicio-r
 - DDD con el modelado explícito de jMolecules; un agregado por servicio (`Cliente`, `ReservaVuelo`, `ReservaHotel`, `ReservaAlquilerCoche`, `Pago`, `ReservaViaje`).
 - Reservas simultáneas de vuelo, hotel y coche, con compensaciones automáticas (patrón Saga) si algo falla.
 - Observabilidad con health checks, métricas y logs estructurados; despliegue con Docker Compose.
-- Tests unitarios, de integración y de arquitectura.
+- Primeros tests unitarios y de integración, en dos workers. Es un proyecto de aprendizaje en marcha y falta cubrir casi todo lo demás.

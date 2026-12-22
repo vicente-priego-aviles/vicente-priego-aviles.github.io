@@ -59,7 +59,7 @@ export const textos = {
       texto: "Cursos prácticos, artículos y herramientas abiertas para desarrollar en Java.",
       enlace: "Ir a JavaCadabra",
       secciones: [
-        { icono: "cursos", titulo: "Cursos", texto: "El primero: arquitectura como código con LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
+        { icono: "cursos", titulo: "Cursos", texto: "Java, JUnit, Lombok, ArchUnit, LikeC4, Git y BPMN, entre otros.", href: "https://java-cadabra.github.io/cursos/" },
         { icono: "blog", titulo: "Blog", texto: "Artículos sobre arquitectura, Java y sus herramientas.", href: "https://java-cadabra.github.io/blog/" },
         { icono: "palmera", titulo: "Agent Paradise", texto: "Skills para agentes de IA, medidas con evaluaciones a ciegas.", href: "https://github.com/agent-paradise" },
       ],
@@ -111,7 +111,7 @@ export const textos = {
       texto: "Hands-on courses, articles and open tools for Java developers.",
       enlace: "Go to JavaCadabra",
       secciones: [
-        { icono: "cursos", titulo: "Courses (in Spanish)", texto: "The first one: architecture as code with LikeC4.", href: "https://java-cadabra.github.io/cursos/" },
+        { icono: "cursos", titulo: "Courses (in Spanish)", texto: "Java, JUnit, Lombok, ArchUnit, LikeC4, Git and BPMN, among others.", href: "https://java-cadabra.github.io/cursos/" },
         { icono: "blog", titulo: "Blog (in Spanish)", texto: "Articles about architecture, Java and the tools around it.", href: "https://java-cadabra.github.io/blog/" },
         { icono: "palmera", titulo: "Agent Paradise", texto: "Skills for AI coding agents, measured with blind evals.", href: "https://github.com/agent-paradise" },
       ],
